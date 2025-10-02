@@ -1,0 +1,43 @@
+package cqrs.java.implementation.query.api;
+import cqrs.java.implementation.query.domain.ProductView;
+import cqrs.java.implementation.query.service.ProductQueryService;
+import lombok.AllArgsConstructor;
+
+import org.springframework.web.bind.annotation.*;
+import java.math.BigDecimal;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/products/queries")
+@AllArgsConstructor
+public class ProductQueryController {
+    private final ProductQueryService queryService;
+
+    @GetMapping
+    public List<ProductView> getAllProducts() {
+        return queryService.findAllProducts();
+    }
+
+    @GetMapping("/{id}")
+    public ProductView getProductById(@PathVariable Long id) {
+        return queryService.findById(id);
+    }
+
+    @GetMapping("/by-category")
+    public List<ProductView> getProductsByCategory(@RequestParam String category) {
+        return queryService.findByCategory(category);
+    }
+
+    @GetMapping("/by-price")
+    public List<ProductView> getProductsByPriceRange(
+            @RequestParam BigDecimal min,
+            @RequestParam BigDecimal max) {
+        return queryService.findByPriceRange(min, max);
+    }
+
+    @GetMapping("/by-rating")
+    public List<ProductView> getProductsByRating() {
+        return queryService.findAllOrderByRating();
+    }
+
+}

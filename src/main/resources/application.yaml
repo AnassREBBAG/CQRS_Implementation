@@ -12,3 +12,7 @@ spring:
       username: sa
       password:
       driver-class-name: org.h2.Driver
+modulith:
+  events:
+  completion-mode: archive
+  republish-outstanding-events-on-restart: true
